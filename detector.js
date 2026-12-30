@@ -145,3 +145,15 @@ function detectSensitiveData(lines, width, height, sx = 1, sy = 1) {
   }
   return [...items, ...urls].map((item, i) => ({ ...item, id: i + 1 }));
 }
+
+// Export detection functions for automated testing in Node.js.
+// Keep the existing browser functionality unchanged.
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    detectSensitiveData,
+    validateLuhn,
+    buildCharacterMap,
+    calculateBoundingBox,
+    mergeOverlappingDetections,
+  };
+}
