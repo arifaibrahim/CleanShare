@@ -146,8 +146,66 @@ function detectSensitiveData(lines, width, height, sx = 1, sy = 1) {
   return [...items, ...urls].map((item, i) => ({ ...item, id: i + 1 }));
 }
 
-// Export detection functions for automated testing in Node.js.
-// Keep the existing browser functionality unchanged.
+// Find custom keywords within OCR-recognized text.
+// Matching is case-insensitive and preserves OCR line boundaries.
+function findKeywordBoxes(
+  lines,
+  keyword,
+  width,
+  height,
+  sx = 1,
+  sy = 1
+) {
+  const term = keyword
+    .normalize("NFKC")
+    .replace(/[–—−]/g, "-")
+    .trim();
+
+  // Ignore empty keywords.
+  if (!term) return [];
+
+  // Escape special characters to treat user input as literal text.
+  const escaped = term.replace(/[.*+?^{}$()|[\]\\]/g, "\\$&");
+
+  // Support flexible spacing and case-insensitive matching.
+  const pattern = new RegExp(
+    escaped.replace(/\s+/g, "\\s+"),
+    "giu"
+  );
+
+  const boxes = [];
+
+  for (const words of lines) {
+    const { text, map } = buildCharacterMap(words);
+
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index;
+
+      const parts = map
+        .slice(start, start + match[0].length)
+        .filter(Boolean);
+
+      if (parts.length) {
+        const box = calculateBoundingBox(
+          parts,
+          width,
+          height,
+          sx,
+          sy
+        );
+
+        mergeOverlappingDetections(boxes, box);
+      }
+    }
+  }
+
+  return boxes;
+}
+
+
+
+
+// Export detection utilities for automated testing.
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     detectSensitiveData,
@@ -155,5 +213,6 @@ if (typeof module !== "undefined" && module.exports) {
     buildCharacterMap,
     calculateBoundingBox,
     mergeOverlappingDetections,
+    findKeywordBoxes,
   };
 }
