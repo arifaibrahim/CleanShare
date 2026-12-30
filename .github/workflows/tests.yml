@@ -1,0 +1,29 @@
+name: CleanShare CI
+
+# Run automated tests on every push and pull request
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Display Node.js version
+        run: node --version
+
+      - name: Run automated tests
+        run: node --test
