@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>CleanShare — Detect. Redact. Share.</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232dd4bf' d='M16 1L30 6V16Q29 26 16 31Q3 26 2 16V6Z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="detector.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <button class="brand" id="home">
+          <svg viewBox="0 0 38 42">
+            <path
+              fill="#36e1c4"
+              d="M19 1Q27 6 36 7V20Q35 34 19 41Q3 34 2 20V7Q11 6 19 1"
+            />
+            <path
+              fill="none"
+              stroke="#072129"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m11 20 5 5 11-11"
+            /></svg
+          >CleanShare
+        </button>
+        <button id="how">How it works</button
+        ><button id="privacy">Privacy</button
+        ><button id="theme" aria-label="Toggle theme" data-icon="sun"></button>
+      </nav>
+    </header>
+    <input
+      type="file"
+      id="file"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    />
+    <main class="wrap">
+      <section id="landing">
+        <div class="hero">
+          <div>
+            <span class="badge" data-icon="lock">100% local processing</span>
+            <h1>Share screenshots.<br /><span>Keep your secrets.</span></h1>
+            <p>
+              Detect and permanently cover sensitive information in your
+              screenshots, directly in your browser.
+            </p>
+          </div>
+          <svg class="heroArt" aria-hidden="true" viewBox="0 0 480 310">
+            <defs>
+              <linearGradient id="pane" x2="1" y2="1">
+                <stop stop-color="#273d58" />
+                <stop offset=".65" stop-color="#142337" />
+                <stop offset="1" stop-color="#22244d" />
+              </linearGradient>
+              <linearGradient id="rim">
+                <stop stop-color="#546d94" />
+                <stop offset=".55" stop-color="#347877" />
+                <stop offset="1" stop-color="#9781ff" />
+              </linearGradient>
+              <linearGradient id="shield" x2=".7" y2="1">
+                <stop stop-color="#92fff2" />
+                <stop offset=".4" stop-color="#2ce7c3" />
+                <stop offset="1" stop-color="#009880" />
+              </linearGradient>
+              <linearGradient id="beam" x2="0" y2="1">
+                <stop stop-color="#29ffde" stop-opacity="0" />
+                <stop offset="1" stop-color="#29ffde" stop-opacity=".27" />
+              </linearGradient>
+              <pattern
+                id="dots"
+                width="16"
+                height="16"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="4" cy="4" r="1" fill="#78aaff" opacity=".34" />
+              </pattern>
+              <path
+                id="star"
+                d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10"
+              />
+              <filter id="glow" x="-50%" y="-100%" width="200%" height="300%">
+                <feGaussianBlur stdDeviation="5" />
+              </filter>
+            </defs>
+            <rect x="20" y="20" width="440" height="272" fill="url(#dots)" />
+            <g fill="#47f8da">
+              <use href="#star" x="62" y="76" />
+              <use href="#star" x="441" y="187" />
+              <use href="#star" x="320" y="22" />
+            </g>
+            <g fill="#b29aff">
+              <use href="#star" x="365" y="271" />
+              <use href="#star" x="36" y="181" />
+            </g>
+            <g transform="rotate(-7 240 155)">
+              <rect
+                x="99"
+                y="63"
+                width="313"
+                height="211"
+                rx="21"
+                fill="#342e68"
+                stroke="#7560e2"
+                opacity=".6"
+              />
+              <rect
+                x="80"
+                y="43"
+                width="320"
+                height="216"
+                rx="19"
+                fill="url(#pane)"
+                stroke="url(#rim)"
+                stroke-width="2"
+              />
+              <path stroke="#52627b" d="M80 81H400" />
+              <circle cx="103" cy="63" r="4.5" fill="#ff818c" />
+              <circle cx="119" cy="63" r="4.5" fill="#ffd27d" />
+              <circle cx="135" cy="63" r="4.5" fill="#3ae1c4" />
+              <circle cx="141" cy="135" r="31" fill="#374964" />
+              <circle cx="141" cy="127" r="10" fill="#9bafcb" />
+              <path d="M122 153a19 16 0 0 1 38 0q-19 18-38 0" fill="#9bafcb" />
+              <g fill="#7a90af">
+                <rect x="191" y="111" width="92" height="10" rx="5" />
+                <rect x="112" y="188" width="63" height="9" rx="4" />
+                <rect x="112" y="215" width="159" height="9" rx="4" />
+                <rect x="288" y="215" width="60" height="9" rx="4" />
+              </g>
+              <rect
+                x="188"
+                y="132"
+                width="171"
+                height="29"
+                rx="6"
+                fill="#0a383e"
+                stroke="#44ebd2"
+                stroke-dasharray="5 3"
+              />
+              <path
+                stroke="#47edd5"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-dasharray=".1 13"
+                d="M202 147h147"
+              />
+              <rect
+                x="188"
+                y="178"
+                width="133"
+                height="25"
+                rx="5"
+                fill="#473d77"
+                stroke="#b599ff"
+                stroke-dasharray="4 3"
+              />
+              <path
+                stroke="#bb9aff"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray=".1 12"
+                d="M201 191h112"
+              />
+              <rect x="80" y="101" width="320" height="68" fill="url(#beam)" />
+              <path
+                stroke="#2cffd6"
+                stroke-width="6"
+                filter="url(#glow)"
+                d="M62 169H417"
+              />
+              <path
+                stroke="#78ffeb"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                d="M62 169H417"
+              />
+            </g>
+            <g transform="translate(100 236) rotate(-10)">
+              <path
+                fill="url(#shield)"
+                stroke="#71ffea"
+                stroke-width="2"
+                d="M0 -52Q19 -39 44 -36V-5Q42 31 0 51Q-42 31 -44 -5V-36Q-19 -39 0 -52Z"
+              />
+              <path
+                fill="#008978"
+                opacity=".35"
+                d="M0 -45V44Q36 25 37 -4V-31Z"
+              />
+              <path
+                d="M-18 -2l13 13 25-26"
+                fill="none"
+                stroke="white"
+                stroke-width="9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g transform="translate(390 59) rotate(12)">
+              <rect
+                x="-34"
+                y="-34"
+                width="68"
+                height="68"
+                rx="18"
+                fill="#7760df"
+                stroke="#b9a9ff"
+                stroke-width="2"
+              />
+              <path
+                d="M-11 0V-9a11 11 0 0122 0V0"
+                fill="none"
+                stroke="white"
+                stroke-width="5"
+              />
+              <rect x="-18" y="-5" width="36" height="27" rx="6" fill="white" />
+              <path
+                d="M0 6v6"
+                stroke="#7754e1"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </g>
+          </svg>
+        </div>
+        <div id="drop">
+          <div class="cloud" data-icon="cloud"></div>
+          <h2>Drag and drop your screenshot</h2>
+          <div class="hint">
+            or paste from clipboard with <kbd id="key">Ctrl</kbd> + <kbd>V</kbd>
+          </div>
+          <div class="actions">
+            <button class="primary" id="choose" data-icon="upload">
+              Choose Image</button
+            ><button id="demo" class="btn" data-icon="play">Try Demo</button>
+          </div>
+          <small>PNG, JPG, WEBP <b>•</b> Up to 10 MB</small>
+        </div>
+        <div class="features">
+          <article>
+            <i data-icon="monitor"></i>
+            <div>
+              <h3>Local Processing</h3>
+              <p>Your screenshots stay on your device.</p>
+            </div>
+          </article>
+          <article>
+            <i data-icon="scan"></i>
+            <div>
+              <h3>Intelligent Detection</h3>
+              <p>Spot emails, phone numbers, credentials and more.</p>
+            </div>
+          </article>
+          <article>
+            <i data-icon="eraser"></i>
+            <div>
+              <h3>Permanent Redaction</h3>
+              <p>Replace sensitive pixels with a solid color in your export.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="editor" hidden>
+        <div class="tools row">
+          <button id="replace" data-icon="plus">New Image</button
+          ><button id="undo" data-icon="undo" title="Undo"></button
+          ><button id="redo" data-icon="redo" title="Redo"></button>
+          <button id="draw" data-icon="draw">Manual Redaction</button
+          ><span class="grow"></span>
+          <button id="minus" data-icon="minus" title="Zoom out"></button
+          ><output id="scale"></output
+          ><button id="plus" data-icon="plus" title="Zoom in"></button
+          ><button id="fit" title="Fit to screen" data-icon="fit"></button>
+        </div>
+        <div class="workspace">
+          <div class="panel">
+            <div class="row modes">
+              <button>Original</button><button>Detection View</button
+              ><button>Redacted Preview</button>
+            </div>
+            <div id="stage">
+              <canvas id="canvas" aria-label="Screenshot editor"></canvas>
+            </div>
+            <div class="row meta">
+              <strong id="filename"></strong><small id="size"></small
+              ><button id="clear" data-icon="trash">Clear Image</button>
+            </div>
+          </div>
+          <aside class="panel">
+            <h2 id="count"></h2>
+            <div id="notice" role="status"></div>
+            <div class="row">
+              <select id="filter" aria-label="Filter detections"></select
+              ><label><input type="checkbox" id="urls" /> Include URLs</label>
+            </div>
+            <div class="row">
+              <button id="all">Select all</button
+              ><button id="none">Deselect all</button>
+            </div>
+            <div id="results"></div>
+            <div class="row colors">
+              Fill color<button title="Black" id="black"></button
+              ><button title="White" id="white"></button
+              ><input
+                type="color"
+                value="#2dd4bf"
+                title="Custom color"
+                id="color"
+              />
+            </div>
+            <div id="summary"></div>
+            <button class="primary" id="download" data-icon="download">
+              Download PNG
+            </button>
+          </aside>
+        </div>
+        <p class="note">
+          Automatic detection may miss sensitive information. Review your image
+          before sharing.
+        </p>
+        <div id="busy" hidden>
+          <div class="panel">
+            <h2 id="status"></h2>
+            <progress max="1"></progress>
+            <p>
+              The OCR engine and English model load from a CDN. Your image stays
+              in this browser.
+            </p>
+            <button class="btn" id="cancel">Cancel scan</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">CleanShare <b>•</b> Detect. Redact. Share.</footer>
+    <dialog>
+      <button id="close" data-icon="x" title="Close"></button>
+      <h2 id="title"></h2>
+      <p id="message"></p>
+      <div class="row" id="options"></div>
+    </dialog>
+    <div role="alert" id="toast" hidden></div>
+  </body>
+</html>
