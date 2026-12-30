@@ -708,18 +708,20 @@ function renderSidebar() {
   $("all").disabled = selected === list.length;
   $("none").disabled = !selected;
   $("urls").checked = state.urls;
-  const coverage = auto.length
-    ? Math.round((100 * auto.filter((d) => d.selected).length) / auto.length) +
-      "%"
-    : "N/A";
-  $("summary").textContent =
-    selected +
-    " selected · " +
-    (list.length - selected) +
-    " unselected · " +
-    (list.length - auto.length) +
-    " manual · Automatic coverage " +
-    coverage;
+  // Show selection counts without implying that all
+// sensitive information has been detected.
+const selectedAuto = auto.filter((d) => d.selected).length;
+const manualCount = list.length - auto.length;
+
+const detectionSummary = auto.length
+  ? `${selectedAuto} of ${auto.length} detections selected`
+  : "No automatic detections";
+
+const manualSummary =
+  `${manualCount} manual ${manualCount === 1 ? "region" : "regions"}`;
+
+$("summary").textContent =
+  `${detectionSummary} · ${manualSummary} · ${selected} selected in total`;
 }
 function render() {
   $("undo").disabled = !state.history.length;
